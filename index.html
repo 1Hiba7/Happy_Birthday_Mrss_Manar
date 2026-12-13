@@ -46,7 +46,7 @@ dialog{margin:auto;width:min(92vw,34em);max-height:85vh;overflow:auto;background
 dialog[open]{animation:pop .5s both}
 dialog::backdrop{background:#080d18dd}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}}
-dialog p{margin:1em 0 1.5em;overflow-wrap:anywhere}
+dialog p{white-space:pre-line;margin:1em 0 1.5em;overflow-wrap:anywhere}
 nav{position:fixed;z-index:4;bottom:max(3vh,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:.2em;font-size:.85em;transition:.5s}
 nav.hide{opacity:0;visibility:hidden}
 nav .btn{padding:.25em 1em;margin:0 .4em}
@@ -91,7 +91,8 @@ nav .btn{padding:.25em 1em;margin:0 .4em}
   <p class="r" style="--d:1.8s">You help us learn, grow, and find the confidence to express ourselves.</p>
   <p class="ar r" lang="ar" dir="rtl" style="--d:3.4s">إلى معلمتنا منار،<br>شكراً لكل كلمة تشجيع، ولكل لحظة صبر، ولكل أثر جميل تتركينه فينا.</p>
   <h1 class="gold r" style="--d:5.5s">HAPPY BIRTHDAY, MISS MANAR!</h1>
-  <p class="r" style="--d:6.8s">WITH LOVE, FROM YOUR STUDENTS.</p>
+  <p class="r" style="--d:6.8s">WITH LOVE, FROM YOUR STUDENTS — GRADE 10 (D).</p>
+  <p class="ar r" lang="ar" dir="rtl" style="--d:7s">من طالبات الصف العاشر «د» 🤍</p>
   <button class="btn small r" data-go="0" style="--d:7.5s">Replay</button>
 </div></section>
 </main>
@@ -101,14 +102,14 @@ nav .btn{padding:.25em 1em;margin:0 .4em}
 /* ===== EDIT STUDENT MESSAGES HERE =====
    Add as many lines as you like. Arabic and English both work.
    When all messages are real, set SAMPLE_MESSAGES to false. */
-const SAMPLE_MESSAGES = true;
+const SAMPLE_MESSAGES = false;
 const STUDENTS = [
-  {name:"Student 1", message:"Sample: Happy birthday, Miss Manar! Thank you for making English feel possible."},
-  {name:"Student 2", message:"Sample: I hope your year is as bright as the encouragement you give."},
-  {name:"Student 3", message:"عيّنة: كل عام وأنتِ بخير يا معلمتنا، شكراً على صبركِ معنا."},
-  {name:"Student 4", message:"Sample: Thank you for listening when we try, even when we make mistakes."},
-  {name:"Student 5", message:"عيّنة: أتمنى لكِ عاماً مليئاً بالفرح والصحة."},
-  {name:"Student 6", message:"Sample: Wishing you a day full of smiles. You deserve it!"}
+  {name:"عائشة", message:"🎂 Happy birthday! 💗 Thank you for making English our favorite class 📚✨ Wishing you a year as bright as you are! 🌷"},
+  {name:"تهليل", message:"يوم ميلاد سعيد لألطف معلمة إنجليزي! 💗🌷 شكرًا لأنكِ تجعلين كل حصة مميزة، وتملئين صفّنا بالفرح والطاقة الإيجابية. أتمنى لكِ سعادة لا تنتهي، وذكريات جميلة، وعامًا مليئًا بالحب والنجاح. أنتِ تستحقين كل الأشياء الجميلة! ✨💕"},
+  {name:"لين زيد", message:"Happy birthday to my favorite teacher, Manar\nLove you sooooo much 🫰🏻\nI wish you a year filled with love and kindness, just like you ❣️"},
+  {name:"مرح", message:"Another year of you, and another reason for the world to be a little brighter. Happy Birthday to a teacher who deserves more than just beautiful words. May happiness always find its way to you. 🥹❣️🫂🫀"},
+  {name:"فرح", message:"Happy Birthday to the most wonderful teacher! 🥹❤️\nI’m so grateful to have you as my English teacher. You made me fall in love with English, and you made learning it so much more special. I truly appreciate you and I hope your day is as beautiful as your heart. Wishing you endless happiness and success. Love you!❣️🫂"},
+  {name:"هبة كتانة", message:"A little website, created with a lot of appreciation, just to celebrate someone who makes the world a little brighter. Happy Birthday, Miss Manar! You deserve all the happiness this life has to offer. May your days always be as beautiful as the impact you leave on others. 🥹❣️✨"}
 ];
 const QUALITIES = [
   ["YOUR KINDNESS","Small acts of kindness can make an ordinary school day unforgettable.",'<path d="M24 40C4 27 8 10 17 10c4 0 6 3 7 5 1-2 3-5 7-5 9 0 13 17-7 30z"/>'],
