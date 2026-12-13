@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MISS MANAR — A CELEBRATION MADE FOR YOU</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Tajawal:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#080D18;--navy:#14233C;--gold:#C6A15B;--cham:#F2E7CE;--white:#fff;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--night);color:var(--cham);font:500 clamp(18px,1.2vw + .5vh,30px)/1.5 "Cormorant Garamond",Georgia,serif}
+.glow{position:fixed;inset:-5%;pointer-events:none;background:radial-gradient(ellipse 45% 70% at 50% -5%,#c6a15b30,transparent 70%),radial-gradient(ellipse at 50% 60%,var(--navy),transparent 70%);transform:translate(var(--x,0),var(--y,0));transition:transform .8s ease-out}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+/* stage arch */
+.arch{position:fixed;inset:2vmin 3vmin;border:1px solid #c6a15b55;border-radius:min(46vw,38vh) min(46vw,38vh) 4px 4px;pointer-events:none}
+.scene{position:absolute;inset:0;overflow:hidden auto;display:flex;padding:9vh 7vw 14vh;opacity:0;visibility:hidden;transform:scale(1.035);transition:opacity 1s,transform 1.4s,visibility 0s 1s}
+.scene.on{opacity:1;visibility:visible;transform:none;transition:opacity 1.2s .3s,transform 1.6s .3s}
+.inner{margin:auto;width:100%;max-width:min(1500px,86vw);text-align:center}
+.on .r{animation:rise 1.4s both;animation-delay:var(--d,.4s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
+h1,h2{font-weight:500;line-height:1.1;color:var(--white);text-wrap:balance}
+h1{font-size:clamp(2.2rem,7vmin,6rem)}
+h2{font-size:clamp(1.8rem,5.5vmin,4.5rem)}
+.ar{font:300 1em/1.9 Tajawal,Tahoma,sans-serif;margin:3vh auto;max-width:36em}
+.gold{background:linear-gradient(100deg,#9c7a3c 20%,#fff3d2 45%,var(--gold) 70%);background-size:220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.name{font-size:clamp(3rem,min(13vw,19vh),13rem);font-weight:600;line-height:1.05}
+.happy{letter-spacing:.14em;font-size:clamp(1.5rem,6vmin,5rem)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--white);outline-offset:4px}
+.btn{background:#c6a15b14;border:1px solid var(--gold);border-radius:99px;padding:.6em 1.8em;letter-spacing:.08em;transition:.3s}
+.btn:hover{background:var(--gold);color:var(--night);box-shadow:0 0 34px #c6a15b77}
+.grid{display:grid;gap:1em;margin-top:4vh;grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(160deg,#14233cee,#0b1322ee);border:1px solid #c6a15b66;border-radius:12px;padding:1.2em .9em;transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover,.card[aria-expanded=true]{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 12px 40px #c6a15b33}
+.quality{min-height:min(15em,42vh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em}
+.quality svg{width:2.6em;height:2.6em;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.quality b{font-weight:600}
+.quality p{display:none;font-size:.95em}
+.quality[aria-expanded=true] p{display:block;animation:rise .7s both}
+#gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr))}
+#gallery .card{min-height:6em;overflow-wrap:anywhere}
+.note{font-size:.75em;opacity:.8;margin-top:1em}
+dialog{margin:auto;width:min(92vw,34em);max-height:85vh;overflow:auto;background:var(--navy);color:var(--cham);border:1px solid var(--gold);border-radius:16px;padding:2em 1.5em;text-align:center;box-shadow:0 0 80px #c6a15b44}
+dialog[open]{animation:pop .5s both}
+dialog::backdrop{background:#080d18dd}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}}
+dialog p{margin:1em 0 1.5em;overflow-wrap:anywhere}
+nav{position:fixed;z-index:4;bottom:max(3vh,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:.2em;font-size:.85em;transition:.5s}
+nav.hide{opacity:0;visibility:hidden}
+nav .btn{padding:.25em 1em;margin:0 .4em}
+.dot{width:28px;height:36px;background:none;border:0}
+.dot::after{content:"";display:block;width:9px;height:9px;margin:auto;border:1px solid var(--gold);border-radius:50%}
+.dot[aria-current]::after{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+#full{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:4;background:none;border:0;opacity:.6;font-size:1.3rem;padding:6px}
+.small{font-size:.75em;margin-top:2vh}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.quality{min-height:12em}.arch{inset:8px}.scene{padding-inline:6vw}.inner{max-width:100%}}
+@media(max-width:420px){#quals{grid-template-columns:1fr}.quality{min-height:9em}nav .btn{padding:.2em .6em;margin:0}.dot{width:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.glow{transform:none}}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="arch"></div><canvas aria-hidden="true"></canvas>
+<button id="full" aria-label="Toggle full screen" title="Full screen (F)">⛶</button>
+<main>
+<section class="scene on" aria-label="Opening"><div class="inner">
+  <h2 class="r">Some days are different.</h2>
+  <h1 class="r gold" style="--d:2s">And today is one of them.</h1>
+  <p class="ar r" lang="ar" dir="rtl" style="--d:3.4s">هناك أيام تستحق أن نتوقف فيها قليلاً لنحتفل بأشخاص يصنعون فرقاً.</p>
+  <button class="btn r" data-go="1" style="--d:4s">DISCOVER YOUR SURPRISE</button>
+</div></section>
+<section class="scene" aria-label="Birthday reveal"><div class="inner">
+  <p class="happy r" style="--d:.6s">HAPPY BIRTHDAY</p>
+  <h1 class="name gold r" style="--d:1.5s">MISS MANAR</h1>
+  <p class="r" style="--d:2.6s">A celebration made just for you.</p>
+  <p class="ar r" lang="ar" dir="rtl" style="--d:3.4s">كل عام وأنتِ بخير، وشكراً لأنكِ تجعلين للتعلّم معنى أجمل.</p>
+</div></section>
+<section class="scene" aria-label="What makes you special"><div class="inner">
+  <h2 class="r">What Makes You Special?</h2>
+  <p class="r" style="--d:.8s">Choose a quality to open it.</p>
+  <div class="grid" id="quals"></div>
+</div></section>
+<section class="scene" aria-label="Messages from your students"><div class="inner">
+  <h2 class="r">Messages From Your Students</h2>
+  <div class="grid" id="gallery"></div>
+  <p class="note" id="note">These are sample messages, waiting for the students’ own words.</p>
+</div></section>
+<section class="scene" aria-label="Final tribute"><div class="inner">
+  <h2 class="r">You teach us more than English.</h2>
+  <p class="r" style="--d:1.8s">You help us learn, grow, and find the confidence to express ourselves.</p>
+  <p class="ar r" lang="ar" dir="rtl" style="--d:3.4s">إلى معلمتنا منار،<br>شكراً لكل كلمة تشجيع، ولكل لحظة صبر، ولكل أثر جميل تتركينه فينا.</p>
+  <h1 class="gold r" style="--d:5.5s">HAPPY BIRTHDAY, MISS MANAR!</h1>
+  <p class="r" style="--d:6.8s">WITH LOVE, FROM YOUR STUDENTS.</p>
+  <button class="btn small r" data-go="0" style="--d:7.5s">Replay</button>
+</div></section>
+</main>
+<nav class="hide" aria-label="Scenes"><button class="btn" id="prev">Back</button><span id="dots"></span><button class="btn" id="next">Next</button></nav>
+<dialog aria-labelledby="who"><h2 id="who" dir="auto"></h2><p id="msg" dir="auto"></p><form method="dialog"><button class="btn">Close</button></form></dialog>
+<script>
+/* ===== EDIT STUDENT MESSAGES HERE =====
+   Add as many lines as you like. Arabic and English both work.
+   When all messages are real, set SAMPLE_MESSAGES to false. */
+const SAMPLE_MESSAGES = true;
+const STUDENTS = [
+  {name:"Student 1", message:"Sample: Happy birthday, Miss Manar! Thank you for making English feel possible."},
+  {name:"Student 2", message:"Sample: I hope your year is as bright as the encouragement you give."},
+  {name:"Student 3", message:"عيّنة: كل عام وأنتِ بخير يا معلمتنا، شكراً على صبركِ معنا."},
+  {name:"Student 4", message:"Sample: Thank you for listening when we try, even when we make mistakes."},
+  {name:"Student 5", message:"عيّنة: أتمنى لكِ عاماً مليئاً بالفرح والصحة."},
+  {name:"Student 6", message:"Sample: Wishing you a day full of smiles. You deserve it!"}
+];
+const QUALITIES = [
+  ["YOUR KINDNESS","Small acts of kindness can make an ordinary school day unforgettable.",'<path d="M24 40C4 27 8 10 17 10c4 0 6 3 7 5 1-2 3-5 7-5 9 0 13 17-7 30z"/>'],
+  ["YOUR PATIENCE","Thank you for giving us the space to learn, ask, and grow.",'<path d="M13 7h22M13 41h22M15 7c0 12 18 22 18 34M33 7c0 12-18 22-18 34"/>'],
+  ["YOUR PASSION","You turn lessons into experiences worth remembering.",'<path d="M24 5c2 12 13 15 13 25a13 13 0 01-26 0c0-7 5-9 6-15 4 3 5 6 5 9 4-5 4-12 2-19z"/>'],
+  ["YOUR INSPIRATION","You inspire us to find our voices and express ourselves with confidence.",'<path d="M24 4l5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/>']
+];
+const $=s=>document.querySelector(s), scenes=[...document.querySelectorAll('.scene')], nav=$('nav'), dlg=$('dialog');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;return e};
+
+QUALITIES.forEach(([title,text,icon])=>{
+  const b=el('button','card quality r');
+  b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${icon}</svg><b>${title}</b><p>${text}</p>`;
+  b.setAttribute('aria-expanded','false');
+  b.onclick=e=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);if(open)burstAt(b,30)};
+  $('#quals').append(b);
+});
+STUDENTS.forEach(s=>{
+  const b=el('button','card',s.name);b.dir='auto';
+  b.onclick=()=>{$('#who').textContent=s.name;$('#msg').textContent=s.message;dlg.showModal()};
+  $('#gallery').append(b);
+});
+$('#note').hidden=!SAMPLE_MESSAGES;
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+
+let now=0,timers=[];
+const dots=scenes.map((s,i)=>{const d=el('button','dot');d.setAttribute('aria-label',s.getAttribute('aria-label'));d.onclick=()=>go(i);$('#dots').append(d);return d});
+function go(i){
+  if(i<0||i>=scenes.length)return;
+  timers.forEach(clearTimeout);timers=[];now=i;
+  scenes.forEach((s,n)=>{s.classList.toggle('on',n===i);s.inert=n!==i});
+  scenes[i].scrollTop=0;
+  if(i===0)document.querySelectorAll('.quality').forEach(q=>q.setAttribute('aria-expanded','false'));
+  dots.forEach((d,n)=>n===i?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current'));
+  nav.classList.toggle('hide',i===0);
+  $('#prev').disabled=i===0;$('#next').style.visibility=i===scenes.length-1?'hidden':'visible';
+  const later=(t,f)=>timers.push(setTimeout(f,t));
+  if(i===1)later(1700,()=>burst(innerWidth/2,innerHeight/2,160));
+  if(i===4)[5600,6600,7600,8800].forEach(t=>later(t,()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.4),110)));
+  const h=scenes[i].querySelector('h1,h2');h.tabIndex=-1;h.focus({preventScroll:true});
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+$('#prev').onclick=()=>go(now-1);$('#next').onclick=()=>go(now+1);
+const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+$('#full').onclick=full;
+addEventListener('keydown',e=>{
+  if(dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(now+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')go(now-1);
+  if(e.key.toLowerCase()==='f')full();
+});
+addEventListener('pointermove',e=>{if(!calm){const g=$('.glow').style;g.setProperty('--x',(e.clientX/innerWidth-.5)*30+'px');g.setProperty('--y',(e.clientY/innerHeight-.5)*20+'px')}});
+
+const cv=$('canvas'),cx=cv.getContext('2d');let dust=[],sparks=[];
+function size(){const r=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0);
+  dust=Array.from({length:Math.min(110,innerWidth/12|0)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.4,v:Math.random()*.3+.08}));if(calm)draw()}
+function dot(x,y,r,a){cx.globalAlpha=a;cx.fillStyle='#e2c17e';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+function draw(){cx.clearRect(0,0,innerWidth,innerHeight);
+  dust.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=innerHeight;dot(p.x,p.y,p.r,.25+p.v)});
+  sparks=sparks.filter(p=>p.life>0);
+  sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.05;p.life-=.008;dot(p.x,p.y,p.r,Math.max(p.life,0))});
+  if(!calm)requestAnimationFrame(draw)}
+function burst(x,y,n){if(calm)return;for(let i=0;i<n;i++){const a=Math.random()*7,s=Math.random()*9+1;sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:Math.random()*2.4+.6,life:1})}}
+function burstAt(e,n){const r=e.getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/3,n)}
+addEventListener('resize',size);size();if(!calm)draw();
+scenes.forEach((s,i)=>s.inert=i!==0);
+</script>
+</body>
+</html>
